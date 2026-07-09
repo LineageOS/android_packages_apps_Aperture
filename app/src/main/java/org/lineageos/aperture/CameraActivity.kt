@@ -24,6 +24,7 @@ import android.os.Looper
 import android.os.Message
 import android.provider.MediaStore
 import android.util.Log
+import android.util.Rational
 import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -1502,6 +1503,33 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             "Selected extension mode (${
                 cameraConfiguration.extensionMode
             }) not supported by camera ${cameraConfiguration.camera.cameraId}"
+        }
+
+        // CameraX crops photos and videos to the preview's field of view, so match their aspect ratio
+        viewModel.cameraController.previewResolutionSelector = when (cameraConfiguration) {
+            is CameraConfiguration.Photo -> cameraConfiguration.photoAspectRatio
+
+            is CameraConfiguration.Video -> when (cameraConfiguration.videoQuality) {
+                Quality.SD -> AspectRatio.RATIO_4_3
+                else -> AspectRatio.RATIO_16_9
+            }
+
+            is CameraConfiguration.Qr -> null
+        }?.let { aspectRatio ->
+            val ratio = when (aspectRatio) {
+                AspectRatio.RATIO_16_9 -> Rational(16, 9)
+                else -> Rational(4, 3)
+            }
+
+            ResolutionSelector.Builder()
+                .setAspectRatioStrategy(
+                    AspectRatioStrategy(aspectRatio, AspectRatioStrategy.FALLBACK_RULE_AUTO)
+                )
+                .setResolutionFilter { sizes, _ ->
+                    // Sizes like 1440x1088 also count as 4:3, prefer the exact ones
+                    sizes.sortedByDescending { Rational(it.width, it.height) == ratio }
+                }
+                .build()
         }
 
         // Initialize the use case we want and set its properties
