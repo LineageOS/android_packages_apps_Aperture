@@ -369,6 +369,11 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         // Enable edge-to-edge
         enableEdgeToEdge()
 
+        // Use seamless rotation animation
+        window.attributes = window.attributes.apply {
+            rotationAnimation = WindowManager.LayoutParams.ROTATION_ANIMATION_SEAMLESS
+        }
+
         // Hide the status bars
         window.updateBarsVisibility(
             WindowInsetsControllerCompat.BEHAVIOR_DEFAULT,
