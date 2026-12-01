@@ -159,7 +159,7 @@
     <string name="error_max_cameras_in_use">Maksimum açıq kamera sayına çatıldı, cihazın kameralarını istifadə edərək digər tətbiqləri bağlamağa çalışın.</string>
     <string name="error_camera_in_use">Bu kamera artıq istifadədədir, onu istifadə edərək tətbiqi bağlamağa çalışın.</string>
     <string name="error_stream_config">Axın hazırlanarkən bir xəta baş verdi. Lütfən bunu tərtibatçılara bildirin.</string>
-    <string name="error_other_recoverable_error">Seans qurularkən xəta baş verdi. Tətbiq bərpa etməyə çalışacaq.</string>
+    <string name="error_other_recoverable_error">Oturum qurularkən xəta baş verdi. Tətbiq bərpa etməyə çalışacaq.</string>
     <string name="error_camera_disabled">Kamera sıradan çıxarıldı. Bunun səbəbi cihaz siyasəti ola bilər.</string>
     <string name="error_camera_fatal_error">Qaçılmaz xəta ilə qarşılaşıldı. Cihazınızı yenidən başlatmağa çalışın.</string>
     <string name="error_do_not_disturb_mode_enabled">Narahat Etməyin rejimi fəaldır. Sıradan çıxardıb tətbiqi yenidən açın.</string>
