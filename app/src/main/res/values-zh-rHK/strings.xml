@@ -9,6 +9,7 @@
     <string name="cancel_button_description">取消</string>
     <string name="confirm_button_description">確認</string>
     <string name="flash_button_description">閃光燈模式</string>
+    <string name="gallery_button_description">相簿</string>
     <string name="google_lens_button_description">開啟 Google 智慧鏡頭</string>
     <string name="pro_button_description">專業設定</string>
     <string name="shutter_button_description">快門</string>
@@ -27,8 +28,10 @@
     <string name="mic_on">咪高風開</string>
     <string name="settings">設定</string>
     <string name="app_permissions_toast">使用者未授予權限。</string>
+    <string name="qr_copy_description">複製到剪貼板</string>
     <string name="qr_icon_description">圖示</string>
     <string name="qr_share_description">分享</string>
+    <string name="qr_share_with_action">分享至</string>
     <string name="qr_no_app_available_for_action">無應用程式可處理此動作</string>
     <string name="qr_address_title">新增聯絡人</string>
     <string name="qr_address_content_description">新增聯絡人</string>
@@ -37,6 +40,7 @@
     <string name="qr_dpp_description">設定此裝置</string>
     <string name="qr_email_title">傳送新電郵</string>
     <string name="qr_email_content_description">向指定電郵地址撰寫新電郵</string>
+    <string name="qr_fido_title">使用通行金鑰</string>
     <string name="qr_fido_content_description">處理此 FIDO QR code</string>
     <string name="qr_geo_title">開啟此位置</string>
     <string name="qr_geo_content_description">開啟此位置</string>
@@ -46,7 +50,10 @@
     <string name="qr_product_content_description">查詢此產品識別條碼</string>
     <string name="qr_sms_title">傳送新短訊</string>
     <string name="qr_sms_content_description">向指定收件人傳送新短訊</string>
+    <string name="qr_tel_title">撥打電話號碼</string>
+    <string name="qr_tel_content_description">撥打電話號碼</string>
     <string name="qr_text">文字</string>
+    <string name="qr_upi_title">選擇應用程式付款</string>
     <string name="qr_uri_title">開啟 URL</string>
     <string name="qr_vin_title">查詢 VIN</string>
     <string name="qr_vin_content_description">查詢此車輛識別號碼（VIN）。</string>
@@ -57,15 +64,24 @@
     <string name="photos_header">相片</string>
     <string name="video_header">影片</string>
     <string name="advanced_header">進階</string>
+    <string name="bright_screen_title">最高螢幕亮度</string>
     <string name="bright_screen_summary" formatted="false">將螢幕亮度鎖定至 100%</string>
     <string name="save_location_title">儲存位置資料</string>
     <string name="save_location_summary">在中繼資料中包含 GPS 位置</string>
     <string name="save_location_toast">使用者未授予位置權限。</string>
     <string name="leveler_title">水平線</string>
     <string name="gestures_title">手勢</string>
+    <string name="volume_buttons_title">音量鍵</string>
+    <string name="photo_capture_mode_title">拍攝模式</string>
+    <string name="processing_title">正在處理</string>
     <string name="edge_mode_default">預設</string>
+    <string name="edge_mode_off">關閉</string>
+    <string name="edge_mode_fast">快速</string>
+    <string name="noise_reduction_mode_title">降噪</string>
     <string name="noise_reduction_mode_summary">降噪演算法旨在透過消除拍攝過程（尤其是在光線不足時）產生的過量雜訊，以改善影像畫質。</string>
     <string name="noise_reduction_mode_default">預設</string>
+    <string name="noise_reduction_mode_off">關閉</string>
+    <string name="noise_reduction_mode_fast">快速</string>
     <string name="shading_mode_title">暈影校正</string>
     <string name="shading_mode_default">預設</string>
     <string name="shading_mode_off">關閉</string>
@@ -82,12 +98,16 @@
     <string name="hot_pixel_mode_off">關閉</string>
     <string name="hot_pixel_mode_fast">快速</string>
     <string name="shortcut_selfie">自拍</string>
+    <string name="shortcut_video">錄影</string>
     <string name="shortcut_qr">掃描條碼</string>
     <string name="location_permission_dialog_title">新增相片和影片位置</string>
     <string name="location_permission_dialog_later">稍後再說</string>
     <string name="location_permission_dialog_turn_on">開啟</string>
     <string name="error_camera_disabled">已停用相機。這可能是由裝置政策所導致。</string>
+    <string name="error_camera_fatal_error">發生嚴重錯誤。請嘗試重新啟動你的裝置。</string>
     <string name="error_do_not_disturb_mode_enabled">已啟用「請勿打擾」模式。請先將其關閉，然後重新開啟應用程式。</string>
+    <string name="error_unknown_recoverable">已發現可修復的未知錯誤。請向開發人員報告此問題。</string>
+    <string name="error_unknown_critical">已發現嚴重未知錯誤。請向開發人員報告此問題。</string>
     <string name="error_no_cameras_available">此裝置找不到相機，無法啟動應用程式。</string>
     <string name="gesture_action_shutter">快門</string>
     <string name="gesture_action_focus">對焦</string>
@@ -99,4 +119,7 @@
     <string name="thermal_status_emergency">裝置嚴重過熱，應用程式將被強制關閉。</string>
     <string name="camera_mode_photo">相片</string>
     <string name="camera_mode_video">影片</string>
+    <string name="camera_mode_qr">掃描</string>
+    <string name="video_mirror_mode_off">關閉</string>
+    <string name="video_mirror_mode_on">開啟</string>
 </resources>
