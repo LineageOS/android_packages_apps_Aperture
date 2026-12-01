@@ -53,6 +53,7 @@
     <string name="zoom_buttons_title">Tombol zoom</string>
     <string name="photo_capture_mode_maximize_quality">Maksimalkan kualitas</string>
     <string name="photo_capture_mode_minimize_latency">Minimalkan latensi</string>
+    <string name="enable_zsl_title">Aktifkan ZSL jika tersedia</string>
     <string name="video_stabilization_title">Aktifkan stabilisasi video</string>
     <string name="video_stabilization_summary">Ketika tersedia, aktifkan stabilisasi video untuk meminimalisir guncangan kamera saat perekaman</string>
     <string name="processing_title">Memproses</string>
