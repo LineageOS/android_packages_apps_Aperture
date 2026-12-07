@@ -5,12 +5,14 @@
 
 package org.lineageos.aperture.models
 
+import android.graphics.ImageFormat
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraMetadata
 import android.os.Build
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraInfo
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
+import androidx.camera.camera2.interop.cameraCharacteristics
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
@@ -141,7 +143,32 @@ class Camera private constructor(
         }
     }
 
-    val supportsZsl = cameraInfo.isZslSupported
+    /**
+     * Whether the camera advertises zero shutter lag, i.e. private reprocessing.
+     *
+     * Not the whole answer on its own: read it through [supportsZsl], which also accounts for the
+     * format the capture is going to be delivered in.
+     */
+    private val isZslSupported = cameraInfo.isZslSupported
+
+    /**
+     * The image formats this camera can produce by reprocessing an [ImageFormat.PRIVATE] frame,
+     * from [CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP]'s input/output format map.
+     * ZSL is implemented as a private reprocessing session, so this is the set of formats a ZSL
+     * capture can ever be delivered in.
+     *
+     * Only read through [supportsZsl], which is false unless the camera advertises private
+     * reprocessing: [android.hardware.camera2.params.StreamConfigurationMap.getValidOutputFormatsForInput]
+     * throws for an input format the camera does not list. A camera with a malformed format map
+     * falls back to the empty set, which simply reports ZSL as unavailable.
+     */
+    private val privateReprocessOutputFormats by lazy {
+        runCatching {
+            cameraInfo.cameraCharacteristics.get(
+                CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP
+            )?.getValidOutputFormatsForInput(ImageFormat.PRIVATE)?.toSet()
+        }.getOrNull().orEmpty()
+    }
 
     val cameraXCameraState = cameraInfo.cameraState.asFlow<CameraState>()
 
@@ -268,6 +295,30 @@ class Camera private constructor(
             else -> true
         }
     }
+
+    /**
+     * Whether ZSL can actually serve a still capture taken in [photoOutputFormat].
+     *
+     * ZSL is implemented as a private reprocessing capture session: the still image is produced
+     * by reprocessing a frame kept in a ring buffer, so at least one of the images the capture
+     * yields has to be a format the camera can produce from an [ImageFormat.PRIVATE] input. For
+     * RAW + JPEG that is the JPEG half; a RAW-only capture comes straight off the sensor and is
+     * never reprocessable, so requesting ZSL for it only adds a reprocessing input stream and a
+     * full sized ring buffer that no capture can consume.
+     *
+     * Reprocessing a private frame back into Bayer RAW is not something the pipeline can do, so
+     * in practice the RAW branch is never taken. It is asked of the camera rather than assumed
+     * so that the rule stays stated where it is enforced.
+     */
+    fun supportsZsl(photoOutputFormat: PhotoOutputFormat) =
+        isZslSupported && when (photoOutputFormat) {
+            // RAW is captured straight off the sensor, never reprocessed
+            PhotoOutputFormat.RAW -> ImageFormat.RAW_SENSOR in privateReprocessOutputFormats
+            // The JPEG half of RAW + JPEG can come from the ring buffer
+            PhotoOutputFormat.JPEG,
+            PhotoOutputFormat.JPEG_ULTRA_HDR,
+            PhotoOutputFormat.RAW_JPEG -> ImageFormat.JPEG in privateReprocessOutputFormats
+        }
 
     private inline fun <T : Enum<T>> Camera2CameraInfo.getAndMapCameraCharacteristics(
         key: CameraCharacteristics.Key<IntArray>,
