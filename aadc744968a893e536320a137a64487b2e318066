@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f99d4b_5309c285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 38960
+      },
+      "writtenOn": "2026-12-07T14:45:41Z",
+      "side": 1,
+      "message": "Tested on a POCO F2 Pro (lmi) running lineage-23.2: the macro lens now shows the tulip icon instead of \"1.5\", and tapping it opens camera id 4 (33.3 diopters) instead of the main camera (10.0).",
+      "revId": "aadc744968a893e536320a137a64487b2e318066",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
