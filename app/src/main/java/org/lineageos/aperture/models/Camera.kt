@@ -141,7 +141,13 @@ class Camera private constructor(
         }
     }
 
-    val supportsZsl = cameraInfo.isZslSupported
+    /**
+     * Whether the camera advertises zero shutter lag, i.e. private reprocessing.
+     *
+     * Not the whole answer on its own: read it through [supportsZsl], which also accounts for the
+     * format the capture is going to be delivered in.
+     */
+    private val isZslSupported = cameraInfo.isZslSupported
 
     val cameraXCameraState = cameraInfo.cameraState.asFlow<CameraState>()
 
@@ -268,6 +274,17 @@ class Camera private constructor(
             else -> true
         }
     }
+
+    /**
+     * Whether ZSL can serve a still capture taken in [photoOutputFormat].
+     *
+     * ZSL is a private reprocessing capture session: the still is produced by reprocessing a
+     * frame held in a ring buffer, so it can only be delivered in a format the camera can
+     * produce from a private input. A RAW capture comes straight off the sensor, so a RAW-only
+     * capture can never be served by ZSL. For RAW + JPEG the JPEG half still can.
+     */
+    fun supportsZsl(photoOutputFormat: PhotoOutputFormat) =
+        isZslSupported && photoOutputFormat != PhotoOutputFormat.RAW
 
     private inline fun <T : Enum<T>> Camera2CameraInfo.getAndMapCameraCharacteristics(
         key: CameraCharacteristics.Key<IntArray>,
