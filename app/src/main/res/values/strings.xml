@@ -20,6 +20,11 @@
     <string name="shutter_button_description">Shutter</string>
     <string name="video_recording_state_button_description">Pause/resume video recording</string>
 
+    <!-- Lens selector -->
+    <!-- Content description of the lens selector button of a macro lens, which shows a
+         tulip icon in place of a zoom ratio. -->
+    <string name="lens_selector_macro">Macro lens</string>
+
     <!-- Secondary button text -->
     <string name="timer_off">TIMER OFF</string>
     <string name="timer_3">TIMER 3s</string>

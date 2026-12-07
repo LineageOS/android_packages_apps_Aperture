@@ -72,6 +72,17 @@ class Camera private constructor(
 
     val intrinsicZoomRatio = cameraInfo.intrinsicZoomRatio
 
+    /**
+     * The closest distance this lens can focus at, in diopters, or `null` if the lens is
+     * fixed focus. camera2 reports `0` for fixed focus lenses, which would otherwise be
+     * indistinguishable from a lens focusing at infinity.
+     *
+     * @see CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE
+     */
+    val minimumFocusDistance = camera2CameraInfo.getCameraCharacteristic(
+        CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE
+    )?.takeIf { it > 0f }
+
     private val imageCaptureCapabilities = ImageCapture.getImageCaptureCapabilities(cameraInfo)
 
     val supportedPhotoOutputFormats = imageCaptureCapabilities.supportedOutputFormats.map {

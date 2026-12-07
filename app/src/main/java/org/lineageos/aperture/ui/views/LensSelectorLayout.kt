@@ -9,9 +9,11 @@ import android.content.Context
 import android.icu.text.DecimalFormat
 import android.icu.text.DecimalFormatSymbols
 import android.util.AttributeSet
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.widget.Button
 import androidx.appcompat.widget.LinearLayoutCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import androidx.core.view.setMargins
 import org.lineageos.aperture.R
@@ -21,6 +23,7 @@ import org.lineageos.aperture.models.Camera
 import org.lineageos.aperture.models.CameraState
 import org.lineageos.aperture.models.Rotation
 import java.util.Locale
+import kotlin.math.absoluteValue
 
 class LensSelectorLayout @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
@@ -36,6 +39,7 @@ class LensSelectorLayout @JvmOverloads constructor(
 
     private val buttonToCamera = mutableMapOf<Button, Camera>()
     private val buttonToZoomRatio = mutableMapOf<Button, Float>()
+    private val macroButtons = mutableSetOf<Button>()
 
     private var screenRotation = Rotation.ROTATION_0
 
@@ -51,6 +55,7 @@ class LensSelectorLayout @JvmOverloads constructor(
 
         buttonToCamera.clear()
         buttonToZoomRatio.clear()
+        macroButtons.clear()
 
         usesLogicalZoomRatio = activeCamera.logicalZoomRatios.size > 1
 
@@ -72,7 +77,16 @@ class LensSelectorLayout @JvmOverloads constructor(
                 buttonToApproximateZoomRatio[button] = approximateZoomRatio
             }
         } else {
-            for (camera in availableCameras.sortedBy { it.intrinsicZoomRatio }) {
+            val macroCameras = availableCameras.macroCameras()
+
+            // Keep the macro lenses last: their intrinsic zoom ratio would otherwise place
+            // them among the lenses the user selects to actually zoom.
+            val sortedCameras = availableCameras.sortedWith(
+                compareBy({ it in macroCameras }, { it.intrinsicZoomRatio })
+            )
+
+            for (camera in sortedCameras) {
+                val isMacro = camera in macroCameras
                 val button = inflateButton().apply {
                     setOnClickListener {
                         if (!isSelected) {
@@ -81,12 +95,25 @@ class LensSelectorLayout @JvmOverloads constructor(
                             onResetZoomRatioCallback()
                         }
                     }
-                    text = formatZoomRatio(camera.intrinsicZoomRatio)
+                    if (isMacro) {
+                        // A tulip is the conventional macro marker in photography and
+                        // stays legible at this size, where even a short word would not fit.
+                        foreground = ContextCompat.getDrawable(
+                            context, R.drawable.ic_lens_macro
+                        )
+                        foregroundGravity = Gravity.CENTER
+                        contentDescription = context.getString(R.string.lens_selector_macro)
+                    } else {
+                        text = formatZoomRatio(camera.intrinsicZoomRatio)
+                    }
                 }
 
                 addView(button)
                 buttonToCamera[button] = camera
                 buttonToApproximateZoomRatio[button] = camera.intrinsicZoomRatio
+                if (isMacro) {
+                    macroButtons.add(button)
+                }
             }
         }
 
@@ -155,13 +182,39 @@ class LensSelectorLayout @JvmOverloads constructor(
     @Suppress("SetTextI18n")
     private fun updateButtonAttributes(button: Button, currentCamera: Boolean) {
         button.isSelected = currentCamera
-        val formattedZoomRatio = formatZoomRatio(buttonToApproximateZoomRatio[button]!!)
-        button.text = if (currentCamera) {
-            "${formattedZoomRatio}×"
-        } else {
-            formattedZoomRatio
+        // Macro buttons show an icon instead of a ratio: selection is conveyed by the
+        // background tint alone, like it is for the other buttons.
+        if (button !in macroButtons) {
+            val formattedZoomRatio = formatZoomRatio(buttonToApproximateZoomRatio[button]!!)
+            button.text = if (currentCamera) {
+                "${formattedZoomRatio}×"
+            } else {
+                formattedZoomRatio
+            }
         }
         button.rotation = screenRotation.compensationValue.toFloat()
+    }
+
+    /**
+     * Identify the macro lenses among these cameras.
+     *
+     * camera2 exposes no "this lens is a macro" characteristic, but a macro lens is by
+     * definition one that focuses substantially closer than the main one, so compare each
+     * lens' minimum focus distance against the main camera's. The values are diopters, so
+     * a higher one means a closer subject. Fixed focus lenses report `null` here and are
+     * never considered macro. The main camera is the one CameraX computed the intrinsic
+     * zoom ratios against, hence the one whose ratio is 1.
+     */
+    private fun Collection<Camera>.macroCameras(): Set<Camera> {
+        val mainMinimumFocusDistance = minByOrNull {
+            (it.intrinsicZoomRatio - 1f).absoluteValue
+        }?.minimumFocusDistance ?: return emptySet()
+
+        return filterTo(mutableSetOf()) { camera ->
+            camera.minimumFocusDistance?.let {
+                it >= mainMinimumFocusDistance * MACRO_MINIMUM_FOCUS_DISTANCE_RATIO
+            } == true
+        }
     }
 
     private fun formatZoomRatio(zoomRatio: Float): String =
@@ -176,5 +229,11 @@ class LensSelectorLayout @JvmOverloads constructor(
 
         private val ZOOM_RATIO_FORMATTER = DecimalFormat("0.#", DECIMAL_FORMAT_SYMBOLS)
         private val ZOOM_RATIO_FORMATTER_SUB_ONE = DecimalFormat(".#", DECIMAL_FORMAT_SYMBOLS)
+
+        /**
+         * How much closer than the main camera a lens has to focus to be treated as a macro
+         * lens.
+         */
+        private const val MACRO_MINIMUM_FOCUS_DISTANCE_RATIO = 2f
     }
 }

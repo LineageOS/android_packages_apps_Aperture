@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Bloom: a three pointed tulip cup, the conventional macro marker. -->
+    <path
+        android:pathData="M6.2,5.6 L6.1,10.4 C6.1,13 8.3,14.6 12,14.6 C15.7,14.6 17.9,13 17.9,10.4 L17.8,5.6 L15,6.8 L12,3.8 L9,6.8 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Creases separating the three petals. -->
+    <path
+        android:pathData="M9,6.8 L9.8,10.4 M15,6.8 L14.2,10.4"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Stem. -->
+    <path
+        android:pathData="M12,14.6 L12,21"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round" />
+    <!-- Leaves. -->
+    <path
+        android:pathData="M4.1,15.4 C7.32,16.07 9.63,17.97 10.9,21 C7.68,20.34 5.37,18.43 4.1,15.4 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M19.9,15.4 C16.68,16.07 14.37,17.97 13.1,21 C16.32,20.34 18.63,18.43 19.9,15.4 Z"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round" />
+</vector>
