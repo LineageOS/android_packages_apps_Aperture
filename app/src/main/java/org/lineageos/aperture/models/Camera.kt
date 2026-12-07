@@ -141,7 +141,7 @@ class Camera private constructor(
         }
     }
 
-    val supportsZsl = cameraInfo.isZslSupported
+    private val isZslSupported = cameraInfo.isZslSupported
 
     val cameraXCameraState = cameraInfo.cameraState.asFlow<CameraState>()
 
@@ -268,6 +268,15 @@ class Camera private constructor(
             else -> true
         }
     }
+
+    /**
+     * Whether ZSL is supported for the selected photo output format.
+     *
+     * RAW-only captures cannot make use of CameraX's private reprocessing
+     * path, so disable ZSL for them.
+     */
+    fun supportsZsl(photoOutputFormat: PhotoOutputFormat) =
+        isZslSupported && photoOutputFormat != PhotoOutputFormat.RAW
 
     private inline fun <T : Enum<T>> Camera2CameraInfo.getAndMapCameraCharacteristics(
         key: CameraCharacteristics.Key<IntArray>,

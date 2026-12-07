@@ -1647,20 +1647,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         cameraMode: CameraMode,
     ) = when (cameraMode) {
         CameraMode.PHOTO -> {
-            // Enable ZSL when requested by the user and supported by the camera
-            val photoCaptureMode = when (
-                val photoCaptureMode = preferencesRepository.photoCaptureMode.value
-            ) {
-                ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY -> when (
-                    preferencesRepository.enableZsl.value && camera.supportsZsl
-                ) {
-                    true -> ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG
-                    false -> ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
-                }
-
-                else -> photoCaptureMode
-            }
-
             val usePhotoJpegUltraHdr = preferencesRepository.usePhotoJpegUltraHdr.value
             val enableRawImageCapture = preferencesRepository.enableRawImageCapture.value
             val disableJpegWithRaw = preferencesRepository.disableJpegWithRaw.value
@@ -1682,6 +1668,21 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                 ) -> PhotoOutputFormat.JPEG_ULTRA_HDR
 
                 else -> PhotoOutputFormat.JPEG
+            }
+
+            // Enable ZSL when requested by the user and supported by the camera for the format
+            // we are going to capture in
+            val photoCaptureMode = when (
+                val photoCaptureMode = preferencesRepository.photoCaptureMode.value
+            ) {
+                ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY -> when (
+                    preferencesRepository.enableZsl.value && camera.supportsZsl(photoOutputFormat)
+                ) {
+                    true -> ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG
+                    false -> ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+                }
+
+                else -> photoCaptureMode
             }
 
             CameraConfiguration.Photo(
