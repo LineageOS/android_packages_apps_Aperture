@@ -1509,9 +1509,13 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             is CameraConfiguration.Photo -> {
                 require(
                     cameraConfiguration.photoCaptureMode != ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG
-                            || cameraConfiguration.camera.supportsZsl
+                            || cameraConfiguration.camera.supportsZsl(
+                        cameraConfiguration.photoOutputFormat
+                    )
                 ) {
-                    "Requested ZSL capture mode when the camera doesn't support it"
+                    "Requested ZSL capture mode when the camera doesn't support it for ${
+                        cameraConfiguration.photoOutputFormat
+                    }"
                 }
 
                 require(
