@@ -252,4 +252,6 @@
     <string name="video_mirror_mode_off">Off</string>
     <string name="video_mirror_mode_on">On</string>
     <string name="video_mirror_mode_on_ffc_only">Front facing camera only</string>
+    <string name="aspect_ratio_square" translatable="false">1:1</string>
+    <string name="aspect_ratio_classic" translatable="false">3:2</string>
 </resources>

@@ -5,7 +5,6 @@
 
 package org.lineageos.aperture.models
 
-import androidx.camera.core.AspectRatio
 import androidx.camera.extensions.ExtensionMode
 import androidx.camera.video.Quality
 
@@ -71,7 +70,7 @@ sealed interface CameraConfiguration {
     /**
      * Photo mode configuration.
      *
-     * @param photoAspectRatio The [AspectRatio.Ratio] to use
+     * @param photoAspectRatio The requested photo framing
      * @param enableHighResolution Whether to enable high resolution or not
      * @param photoCaptureMode The `ImageCapture.CAPTURE_MODE_*` to use
      * @param photoOutputFormat The [PhotoOutputFormat] to use
@@ -81,7 +80,7 @@ sealed interface CameraConfiguration {
         override val extensionMode: Int,
         override val camera2Options: Camera2Options,
         val photoCaptureMode: Int,
-        val photoAspectRatio: Int,
+        val photoAspectRatio: PhotoAspectRatio,
         val enableHighResolution: Boolean,
         val photoOutputFormat: PhotoOutputFormat,
     ) : CameraConfiguration {
