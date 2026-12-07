@@ -92,7 +92,7 @@
         android:layout_width="250dp"
         android:layout_height="32dp"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/viewFinder"
+        app:layout_constraintBottom_toTopOf="@+id/secondaryBottomBarLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:thumbColor="@android:color/white"
@@ -117,6 +117,18 @@
         app:trackColorGradientCenter="#636363"
         app:trackColorGradientEnd="#242424"
         app:trackColorGradientStart="#8d9299" />
+
+    <View
+        android:id="@+id/cameraControlsScrim"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/camera_controls_scrim"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/secondaryBottomBarLayout" />
 
     <HorizontalScrollView
         android:id="@+id/secondaryTopBarLayout"
@@ -360,6 +372,20 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/squareAspectRatioButton"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="12dp"
+        android:backgroundTint="#B3000000"
+        android:minWidth="58dp"
+        android:text="@string/aspect_ratio_4_3"
+        android:textColor="@android:color/white"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.camera.view.ScreenFlashView
         android:id="@+id/screenFlashView"
