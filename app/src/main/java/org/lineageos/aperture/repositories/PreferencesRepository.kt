@@ -6,7 +6,6 @@
 package org.lineageos.aperture.repositories
 
 import android.content.Context
-import androidx.camera.core.AspectRatio
 import androidx.camera.core.ImageCapture
 import androidx.camera.extensions.ExtensionMode
 import androidx.camera.video.Quality
@@ -19,6 +18,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.shareIn
 import org.lineageos.aperture.ext.preferenceFlow
+import org.lineageos.aperture.models.PhotoAspectRatio
 import org.lineageos.aperture.models.CameraFacing
 import org.lineageos.aperture.models.CameraMode
 import org.lineageos.aperture.models.ColorCorrectionAberrationMode
@@ -255,15 +255,12 @@ class PreferencesRepository(
     ).asPreferenceHolder()
 
     /**
-     * Desired [AspectRatio] for photos.
+     * Desired framing for photos.
      */
-    val photoAspectRatio = enumPreference<Int, String>(
+    val photoAspectRatio = enumPreference(
         key = "aspect_ratio",
-        defaultValue = AspectRatio.RATIO_4_3,
-        enumToPreferenceValue = mapOf(
-            AspectRatio.RATIO_4_3 to "4_3",
-            AspectRatio.RATIO_16_9 to "16_9",
-        ),
+        defaultValue = PhotoAspectRatio.STANDARD,
+        enumMapper = { it.preferenceValue },
     ).asPreferenceHolder()
 
     /**

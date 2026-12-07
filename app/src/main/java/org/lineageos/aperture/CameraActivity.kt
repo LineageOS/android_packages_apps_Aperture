@@ -27,6 +27,8 @@ import android.util.Log
 import android.view.GestureDetector
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.Surface
+import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Button
@@ -37,9 +39,9 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.PopupMenu
 import androidx.camera.camera2.interop.CaptureRequestOptions
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
-import androidx.camera.core.AspectRatio
 import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.MirrorMode
@@ -61,6 +63,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.children
+import androidx.core.view.doOnLayout
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
@@ -80,6 +83,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import org.lineageos.aperture.ext.camera2CameraControl
 import org.lineageos.aperture.ext.flashMode
@@ -100,6 +104,7 @@ import org.lineageos.aperture.ext.slideDown
 import org.lineageos.aperture.ext.smoothRotate
 import org.lineageos.aperture.ext.transform
 import org.lineageos.aperture.ext.updateBarsVisibility
+import org.lineageos.aperture.models.PhotoAspectRatio
 import org.lineageos.aperture.models.AssistantIntent
 import org.lineageos.aperture.models.CameraConfiguration
 import org.lineageos.aperture.models.CameraFacing
@@ -140,6 +145,7 @@ import org.lineageos.aperture.viewmodels.CameraViewModel
 import java.io.ByteArrayInputStream
 import java.io.FileNotFoundException
 import java.io.InputStream
+import kotlin.coroutines.resume
 import kotlin.math.abs
 import kotlin.reflect.safeCast
 import androidx.camera.core.CameraState as CameraXCameraState
@@ -151,6 +157,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
     // Views
     private val aspectRatioButton by lazy { findViewById<Button>(R.id.aspectRatioButton) }
+    private val squareAspectRatioButton by lazy { findViewById<Button>(R.id.squareAspectRatioButton) }
+    private val cameraControlsScrim by lazy { findViewById<View>(R.id.cameraControlsScrim) }
     private val cameraModeSelectorLayout by lazy { findViewById<CameraModeSelectorLayout>(R.id.cameraModeSelectorLayout) }
     private val capturePreviewLayout by lazy { findViewById<CapturePreviewLayout>(R.id.capturePreviewLayout) }
     private val countDownView by lazy { findViewById<CountDownView>(R.id.countDownView) }
@@ -430,10 +438,15 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
 
         // Set secondary top bar button callbacks
-        aspectRatioButton.setOnClickListener { viewModel.cyclePhotoAspectRatio() }
-        videoQualityButton.setOnClickListener { viewModel.cycleVideoQuality() }
-        videoFrameRateButton.setOnClickListener { viewModel.cycleVideoFrameRate() }
-        videoDynamicRangeButton.setOnClickListener { viewModel.cycleVideoDynamicRange() }
+        aspectRatioButton.setOnClickListener(::showPhotoAspectRatios)
+        squareAspectRatioButton.setOnClickListener(::showPhotoAspectRatios)
+
+        mainLayout.addOnLayoutChangeListener { _, left, top, right, bottom,
+                                                oldLeft, oldTop, oldRight, oldBottom ->
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                viewModel.cameraConfiguration.replayCache.firstOrNull()?.let(::updatePhotoPreviewLayout)
+            }
+        }
         effectButton.setOnClickListener { viewModel.cycleExtensionMode() }
         gridButton.setOnClickListener { viewModel.cycleGridMode() }
         timerButton.setOnClickListener { viewModel.toggleTimerMode() }
@@ -708,6 +721,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         launch {
             viewModel.cameraConfiguration.collectLatest { cameraConfiguration ->
+                layoutPhotoPreview(cameraConfiguration)
                 bindCameraUseCases(cameraConfiguration)
             }
         }
@@ -718,7 +732,6 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 secondaryTopBarLayout.isVisible = false
 
                 // Update secondary top bar buttons
-                aspectRatioButton.isVisible = cameraMode != CameraMode.VIDEO
                 videoQualityButton.isVisible = cameraMode == CameraMode.VIDEO
                 videoFrameRateButton.isVisible = cameraMode == CameraMode.VIDEO
                 videoDynamicRangeButton.isVisible = cameraMode == CameraMode.VIDEO
@@ -874,6 +887,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 // Update secondary bar buttons
                 timerButton.isEnabled = cameraState == CameraState.IDLE
                 aspectRatioButton.isEnabled = cameraState == CameraState.IDLE
+                squareAspectRatioButton.isEnabled = cameraState == CameraState.IDLE
                 effectButton.isEnabled = cameraState == CameraState.IDLE
                 settingsButton.isEnabled = cameraState == CameraState.IDLE
 
@@ -1120,10 +1134,10 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
             viewModel.tapToFocusInfoState.collectLatest { tapToFocusInfoState ->
                 when (tapToFocusInfoState.focusState) {
                     CameraController.TAP_TO_FOCUS_STARTED -> {
-                        viewFinderFocus.x =
-                            tapToFocusInfoState.tapPoint!!.x - (viewFinderFocus.width / 2)
-                        viewFinderFocus.y =
-                            tapToFocusInfoState.tapPoint!!.y - (viewFinderFocus.height / 2)
+                        // CameraX reports the tap relative to PreviewView. The ring is its sibling.
+                        val point = tapToFocusInfoState.tapPoint!!
+                        viewFinderFocus.x = viewFinder.x + point.x - viewFinderFocus.width / 2f
+                        viewFinderFocus.y = viewFinder.y + point.y - viewFinderFocus.height / 2f
                         viewFinderFocus.isVisible = true
                         handler.removeMessages(MSG_HIDE_FOCUS_RING)
                         ValueAnimator.ofInt(0.px, 8.px).apply {
@@ -1169,14 +1183,8 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
 
         launch {
             viewModel.photoAspectRatio.collectLatest { photoAspectRatio ->
-                // Update secondary bar buttons
-                aspectRatioButton.setText(
-                    when (photoAspectRatio) {
-                        AspectRatio.RATIO_4_3 -> R.string.aspect_ratio_4_3
-                        AspectRatio.RATIO_16_9 -> R.string.aspect_ratio_16_9
-                        else -> throw Exception("Unknown aspect ratio $photoAspectRatio")
-                    }
-                )
+                aspectRatioButton.setText(photoAspectRatio.label)
+                squareAspectRatioButton.setText(photoAspectRatio.label)
             }
         }
 
@@ -1468,6 +1476,74 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
     }
 
+    private fun showPhotoAspectRatios(anchor: View) {
+        val selected = viewModel.photoAspectRatio.value
+        PopupMenu(this, anchor).apply {
+            PhotoAspectRatio.entries.forEach { ratio ->
+                menu.add(0, ratio.ordinal, 0, ratio.label)
+                    .setCheckable(true)
+                    .setChecked(ratio == selected)
+            }
+            setOnMenuItemClickListener { item ->
+                viewModel.setPhotoAspectRatio(PhotoAspectRatio.entries[item.itemId])
+                true
+            }
+            show()
+        }
+    }
+
+    private suspend fun layoutPhotoPreview(configuration: CameraConfiguration) {
+        if (!updatePhotoPreviewLayout(configuration)) return
+
+        // Use the new PreviewView dimensions before binding the capture viewport.
+        suspendCancellableCoroutine { continuation ->
+            viewFinder.doOnLayout {
+                if (continuation.isActive) continuation.resume(Unit)
+            }
+        }
+    }
+
+    private fun updatePhotoPreviewLayout(configuration: CameraConfiguration): Boolean {
+        val photo = configuration as? CameraConfiguration.Photo
+        val hasJpeg = photo != null && photo.photoOutputFormat != PhotoOutputFormat.RAW
+        val width = mainLayout.width
+        val height = mainLayout.height
+        // Near-square windows leave little height for an independent control panel.
+        val overlayControls = hasJpeg && width > 0 && height > 0 &&
+                width * 5 >= height * 4 && height * 5 >= width * 4
+        aspectRatioButton.isVisible = hasJpeg && !overlayControls
+        squareAspectRatioButton.isVisible = overlayControls
+        cameraControlsScrim.isVisible = overlayControls
+
+        val ratio = photo?.photoAspectRatio?.takeIf {
+            hasJpeg && (overlayControls ||
+                    it == PhotoAspectRatio.SQUARE || it == PhotoAspectRatio.CLASSIC)
+        }
+        val landscape = viewFinder.display?.rotation?.let {
+            it == Surface.ROTATION_90 || it == Surface.ROTATION_270
+        } ?: false
+        val dimensionRatio = ratio?.let {
+            if (landscape) "${it.longSide}:${it.shortSide}" else "${it.shortSide}:${it.longSide}"
+        }
+        val bottomBar = if (overlayControls) ConstraintLayout.LayoutParams.UNSET
+            else R.id.secondaryBottomBarLayout
+        val parentBottom = if (overlayControls) ConstraintLayout.LayoutParams.PARENT_ID
+            else ConstraintLayout.LayoutParams.UNSET
+        val scale = if (ratio != null) PreviewView.ScaleType.FILL_CENTER
+            else PreviewView.ScaleType.FIT_CENTER
+        val params = viewFinder.layoutParams as ConstraintLayout.LayoutParams
+        if (params.dimensionRatio == dimensionRatio && params.bottomToTop == bottomBar &&
+            params.bottomToBottom == parentBottom && viewFinder.scaleType == scale
+        ) return false
+
+        params.dimensionRatio = dimensionRatio
+        params.bottomToTop = bottomBar
+        params.bottomToBottom = parentBottom
+        viewFinder.layoutParams = params
+        viewFinder.scaleType = scale
+        return true
+    }
+
     /**
      * Rebind cameraProvider use cases
      */
@@ -1539,7 +1615,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     ResolutionSelector.Builder()
                         .setAspectRatioStrategy(
                             AspectRatioStrategy(
-                                cameraConfiguration.photoAspectRatio,
+                                cameraConfiguration.photoAspectRatio.streamRatio,
                                 AspectRatioStrategy.FALLBACK_RULE_AUTO,
                             )
                         )

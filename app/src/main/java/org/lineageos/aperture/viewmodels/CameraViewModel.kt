@@ -17,7 +17,6 @@ import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import android.view.OrientationEventListener
-import androidx.camera.core.AspectRatio
 import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -68,6 +67,7 @@ import org.lineageos.aperture.ext.nextPowerOfTwo
 import org.lineageos.aperture.ext.previous
 import org.lineageos.aperture.ext.previousPowerOfTwo
 import org.lineageos.aperture.ext.thermalStatusFlow
+import org.lineageos.aperture.models.PhotoAspectRatio
 import org.lineageos.aperture.models.Camera
 import org.lineageos.aperture.models.CameraConfiguration
 import org.lineageos.aperture.models.CameraFacing
@@ -627,7 +627,6 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
     /**
      * Photo aspect ratio.
-     * @see AspectRatio.Ratio
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val photoAspectRatio = cameraConfiguration
@@ -1401,21 +1400,12 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         }
 
     /**
-     * Cycle the photo aspect ratio.
+     * Select and remember the photo aspect ratio.
      */
-    fun cyclePhotoAspectRatio() =
+    fun setPhotoAspectRatio(aspectRatio: PhotoAspectRatio) =
         updateConfiguration<CameraConfiguration.Photo> { cameraConfiguration ->
-            val newAspectRatio = when (cameraConfiguration.photoAspectRatio) {
-                AspectRatio.RATIO_4_3 -> AspectRatio.RATIO_16_9
-                AspectRatio.RATIO_16_9 -> AspectRatio.RATIO_4_3
-                else -> AspectRatio.RATIO_4_3
-            }
-
-            preferencesRepository.photoAspectRatio.value = newAspectRatio
-
-            cameraConfiguration.copy(
-                photoAspectRatio = newAspectRatio,
-            )
+            preferencesRepository.photoAspectRatio.value = aspectRatio
+            cameraConfiguration.copy(photoAspectRatio = aspectRatio)
         }
 
     /**
