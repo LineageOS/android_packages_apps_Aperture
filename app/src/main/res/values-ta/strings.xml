@@ -5,17 +5,17 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name">படமி</string>
-    <string name="video_camera_label">ஒளிமி</string>
-    <string name="cancel_button_description">விலக்குக</string>
-    <string name="confirm_button_description">உறுதிசெய்க</string>
+    <string name="video_camera_label">நிகழ்பதிவி</string>
+    <string name="cancel_button_description">தவிர்</string>
+    <string name="confirm_button_description">உறுதிசெய்</string>
     <string name="flash_button_description">ஒளிவீச்சு முறை</string>
-    <string name="flip_camera_button_description">திருப்புப் படமி</string>
+    <string name="flip_camera_button_description">படமி திருப்பு</string>
     <string name="gallery_button_description">படத்தொகுப்பு</string>
-    <string name="google_lens_button_description">கூகிள் லென்ஸைத் திறக்க</string>
-    <string name="image_view_description">பட முற்பார்வை</string>
-    <string name="pro_button_description">வல்லமை அமைப்புகள்</string>
-    <string name="shutter_button_description">தடுப்பான்</string>
-    <string name="video_recording_state_button_description">இடைநிறுத்துக/மீண்டுந்தொடர்க நிகழ்படப் பதிவை</string>
+    <string name="google_lens_button_description">கூகுள் லென்சு திற</string>
+    <string name="image_view_description">பட முன்னோட்டம்</string>
+    <string name="pro_button_description">தொழில்முறை அமைப்பு</string>
+    <string name="shutter_button_description">ஒளியிமை</string>
+    <string name="video_recording_state_button_description">நிகழ்படப்பதிவை இடைநிறுத்து/தொடர்</string>
     <string name="timer_off">நேரமி இலது</string>
     <string name="timer_3">நேரமி 3நு</string>
     <string name="timer_10">நேரமி 10நு</string>
@@ -23,8 +23,8 @@
     <string name="video_framerate_value"><xliff:g example="60" id="fps">%d</xliff:g> FPS</string>
     <string name="effect_none">ஏதுமில்லை</string>
     <string name="effect_night">இரவு</string>
-    <string name="effect_face_retouch">முகமெருகு ஏற்றுக</string>
-    <string name="effect_auto">தன்னியக்கம்</string>
+    <string name="effect_face_retouch">முக மெருகூட்டல்</string>
+    <string name="effect_auto">தானியங்கி</string>
     <string name="grid_off">கட்டம் இலது</string>
     <string name="grid_on_3">கட்டம் 3x3</string>
     <string name="grid_on_4">கட்டம் 4x4</string>
@@ -99,12 +99,12 @@
     <string name="photo_capture_mode_minimize_latency">உள்ளுறைவைச் சிறுமமாக்கு</string>
     <string name="enable_zsl_title">கிடைக்கும்போது ZSL ஐ இயக்குக</string>
     <string name="enable_zsl_summary">தடுப்பான் காலந்தாழ்வு இன்மை (ZSL) முறையைப் படமி ஒத்துழைக்கும்போது, பயன்படுத்துக; இப்பயன்முறையில் ஒளிப்பட விளைவுகள் முடக்கப்பட்டுள்ளன; இப்பயன்முறை தற்போது செய்முறையில் உள்ளது என்பதை நினைவில் கொள்க</string>
-    <string name="use_photo_jpeg_ultra_hdr_title">படங்களை JPEG உச்ச HDR ஆகச் சேமிக்க</string>
-    <string name="use_photo_jpeg_ultra_hdr_summary">HDR படங்களை மேம்படுத்த, கிடைக்கும்போது படங்களை JPEG உச்ச HDR ஆகச் சேமிக்க</string>
-    <string name="enable_raw_image_capture_title">RAW படப்பிடிப்பைச் செயற்படுத்துக</string>
-    <string name="enable_raw_image_capture_summary">RAW படப்பிடிப்பை இயக்குக. RAW படப்பிடிப்பு இயக்கப்படும்போது, ஒளிப்படங்களை JPEG உச்ச HDR ஆகச் சேமிக்க முடியாது</string>
-    <string name="disable_jpeg_with_raw_title">RAW உடன் கூடிய JPEG ஐ முடக்குக</string>
-    <string name="disable_jpeg_with_raw_summary">RAW படப்பிடிப்பு இயக்கப்படும்போது, JPEG ஐ முடக்குக</string>
+    <string name="use_photo_jpeg_ultra_hdr_title">படங்களை JPEG Ultra HDR ஆகச் சேமி</string>
+    <string name="use_photo_jpeg_ultra_hdr_summary">HDR படங்களை மேம்படுத்தக் கிடைக்கும்போது படங்களை JPEG Ultra HDR ஆகச் சேமி</string>
+    <string name="enable_raw_image_capture_title">RAW படமெடுப்பை இயக்கு</string>
+    <string name="enable_raw_image_capture_summary">RAW படமெடுப்பை இயக்கு. RAW படமெடுப்பு இயக்கத்தில் இருக்கும்போது படங்களை JPEG Ultra HDR ஆகச் சேமிக்க இயலாது</string>
+    <string name="disable_jpeg_with_raw_title">RAW உடன் JPEG முடக்கு</string>
+    <string name="disable_jpeg_with_raw_summary">RAW படமெடுப்பு இயக்கத்தில் இருக்கும்போது JPEG முடக்கு</string>
     <string name="photo_ffc_mirror_title">முன் படமி ஒளித்திருப்பம் </string>
     <string name="photo_ffc_mirror_summary">முன்னோட்டத்தில் தோன்றும்படி முன்படமி ஒளிப்படங்களைச் சேமிக்க</string>
     <string name="video_stabilization_title">நிகழ்பட நிலைப்படுத்தலை இயக்குக</string>
