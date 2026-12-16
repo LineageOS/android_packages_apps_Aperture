@@ -16,6 +16,24 @@
       "message": "This is very confusing to me, so let me get this straight, your OP8T doesn\u0027t have RAW_SENSOR in private  reprocess formats?",
       "revId": "5990c10b9f2233a1753f2c5d21fdc101fd75c25a",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e0ee36_f3385e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37803
+      },
+      "writtenOn": "2026-12-16T07:27:37Z",
+      "side": 1,
+      "message": "OP8T only reports YUV_420_888 and JPEG as private reprocessing outputs.\n\n```\nandroid.scaler.availableInputOutputFormatsMap (d0009): int32[8]\n    [34 2 35 33 ]\n    [35 2 35 33 ]\n```\n\nAnyway, let me explain what I was trying to achieve:\n\nThe problem only arises when you enable \"Enable ZSL when available\", \"Enable RAW image capture\" and \"Disable JPEG with RAW\" in Aperture\u0027s settings (in this specific case, I got a beautiful black preview while playing with Aperture). However, if you disable \"Disable JPEG with RAW\", everything works fine again.\n\nThe goal was to avoid creating a private reprocessing session when capturing in a format that cannot make use of it.\n\nI think we could just explicitly disable ZSL for RAW-only capture rather than querying the format map, since RAW_SENSOR isn\u0027t a typical PRIVATE reprocessing output.",
+      "parentUuid": "b4e91ed8_4b7df725",
+      "revId": "5990c10b9f2233a1753f2c5d21fdc101fd75c25a",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
