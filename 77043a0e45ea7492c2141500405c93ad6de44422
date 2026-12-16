@@ -33,6 +33,24 @@
       "message": "Please slim down the commit message to remove useless information, try to write it yourself with what you\u0027ve gathered",
       "revId": "77043a0e45ea7492c2141500405c93ad6de44422",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859af392_c217da0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37803
+      },
+      "writtenOn": "2026-12-16T17:32:29Z",
+      "side": 1,
+      "message": "Done! Does the commit message look better now?",
+      "parentUuid": "5f818b46_577b1f2e",
+      "revId": "77043a0e45ea7492c2141500405c93ad6de44422",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
