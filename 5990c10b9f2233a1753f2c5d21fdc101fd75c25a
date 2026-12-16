@@ -34,6 +34,24 @@
       "parentUuid": "b4e91ed8_4b7df725",
       "revId": "5990c10b9f2233a1753f2c5d21fdc101fd75c25a",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c41aea_b88fb1da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-16T11:16:59Z",
+      "side": 1,
+      "message": "The other route seems to be easier, with the way camerax implements ZSL it seems to be RAW can\u0027t be supported",
+      "parentUuid": "f2e0ee36_f3385e5a",
+      "revId": "5990c10b9f2233a1753f2c5d21fdc101fd75c25a",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
