@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202006c5_55d5a630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37803
+      },
+      "writtenOn": "2026-12-16T17:26:41Z",
+      "side": 1,
+      "message": "Done! @luca.stefani.ge1@gmail.com, would you mind taking another look?",
+      "revId": "77043a0e45ea7492c2141500405c93ad6de44422",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
