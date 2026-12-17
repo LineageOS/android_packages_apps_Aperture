@@ -646,7 +646,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
     /**
      * Photo effect.
-     * @see ExtensionMode.Mode
+     * @see ExtensionMode
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val photoEffect = cameraConfiguration

@@ -58,9 +58,8 @@ sealed interface CameraConfiguration {
     val cameraMode: CameraMode
 
     /**
-     * The [ExtensionMode.Mode] to use.
+     * The [ExtensionMode] to use.
      */
-    @ExtensionMode.Mode
     val extensionMode: Int
 
     /**
