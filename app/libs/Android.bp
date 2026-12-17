@@ -8,7 +8,7 @@
 android_library_import {
     name: "Aperture_androidx.camera_camera-camera2",
     aars: ["androidx/camera/camera-camera2/1.7.0-rc01/camera-camera2-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -37,7 +37,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-camera2-pipe",
     aars: ["androidx/camera/camera-camera2-pipe/1.7.0-rc01/camera-camera2-pipe-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -57,7 +57,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-common",
     aars: ["androidx/camera/camera-common/1.7.0-rc01/camera-common-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -73,7 +73,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-core",
     aars: ["androidx/camera/camera-core/1.7.0-rc01/camera-core-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -106,7 +106,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-extensions",
     aars: ["androidx/camera/camera-extensions/1.7.0-rc01/camera-extensions-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -131,7 +131,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-lifecycle",
     aars: ["androidx/camera/camera-lifecycle/1.7.0-rc01/camera-lifecycle-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -157,7 +157,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-video",
     aars: ["androidx/camera/camera-video/1.7.0-rc01/camera-video-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -184,7 +184,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera_camera-view",
     aars: ["androidx/camera/camera-view/1.7.0-rc01/camera-view-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -215,7 +215,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera.featurecombinationquery_featurecombinationquery",
     aars: ["androidx/camera/featurecombinationquery/featurecombinationquery/1.7.0-rc01/featurecombinationquery-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -232,7 +232,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.camera.viewfinder_viewfinder-core",
     aars: ["androidx/camera/viewfinder/viewfinder-core/1.7.0-rc01/viewfinder-core-1.7.0-rc01.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -253,7 +253,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.core_core-backported-fixes",
     aars: ["androidx/core/core-backported-fixes/1.0.0/core-backported-fixes-1.0.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -268,7 +268,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-common",
     aars: ["androidx/media3/media3-common/1.10.0/media3-common-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -284,7 +284,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-container",
     aars: ["androidx/media3/media3-container/1.10.0/media3-container-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -299,7 +299,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-database",
     aars: ["androidx/media3/media3-database/1.10.0/media3-database-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -314,7 +314,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-datasource",
     aars: ["androidx/media3/media3-datasource/1.10.0/media3-datasource-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -331,7 +331,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-decoder",
     aars: ["androidx/media3/media3-decoder/1.10.0/media3-decoder-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -346,7 +346,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-exoplayer",
     aars: ["androidx/media3/media3-exoplayer/1.10.0/media3-exoplayer-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -368,7 +368,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-extractor",
     aars: ["androidx/media3/media3-extractor/1.10.0/media3-extractor-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -385,7 +385,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-muxer",
     aars: ["androidx/media3/media3-muxer/1.10.0/media3-muxer-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -401,7 +401,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_androidx.media3_media3-ui",
     aars: ["androidx/media3/media3-ui/1.10.0/media3-ui-1.10.0.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -417,7 +417,7 @@ android_library_import {
 java_import {
     name: "Aperture_com.google.dagger_dagger",
     jars: ["com/google/dagger/dagger/2.59/dagger-2.59.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -433,7 +433,7 @@ java_import {
 java_import {
     name: "Aperture_com.google.zxing_core",
     jars: ["com/google/zxing/core/3.5.3/core-3.5.3.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -445,7 +445,7 @@ java_import {
 
 java_library_static {
     name: "Aperture_com.squareup.okio_okio",
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -459,7 +459,7 @@ java_library_static {
 java_import {
     name: "Aperture_com.squareup.okio_okio-jvm",
     jars: ["com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -472,7 +472,7 @@ java_import {
 
 java_library_static {
     name: "Aperture_io.coil-kt.coil3_coil",
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -486,7 +486,7 @@ java_library_static {
 android_library_import {
     name: "Aperture_io.coil-kt.coil3_coil-android",
     aars: ["io/coil-kt/coil3/coil-android/3.0.4/coil-release.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -500,7 +500,7 @@ android_library_import {
 
 java_library_static {
     name: "Aperture_io.coil-kt.coil3_coil-core",
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -514,7 +514,7 @@ java_library_static {
 android_library_import {
     name: "Aperture_io.coil-kt.coil3_coil-core-android",
     aars: ["io/coil-kt/coil3/coil-core-android/3.0.4/coil-core-release.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -537,7 +537,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_io.coil-kt.coil3_coil-video",
     aars: ["io/coil-kt/coil3/coil-video/3.0.4/coil-video-3.0.4.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -553,7 +553,7 @@ android_library_import {
 android_library_import {
     name: "Aperture_io.github.zxing-cpp_android",
     aars: ["io/github/zxing-cpp/android/3.1.1/android-3.1.1.aar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -569,7 +569,7 @@ android_library_import {
 java_import {
     name: "Aperture_jakarta.inject_jakarta.inject-api",
     jars: ["jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -581,7 +581,7 @@ java_import {
 
 java_library_static {
     name: "Aperture_org.jetbrains.kotlinx_atomicfu",
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -595,7 +595,7 @@ java_library_static {
 java_import {
     name: "Aperture_org.jetbrains.kotlinx_atomicfu-jvm",
     jars: ["org/jetbrains/kotlinx/atomicfu-jvm/0.28.0/atomicfu-jvm-0.28.0.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
@@ -609,7 +609,7 @@ java_import {
 java_import {
     name: "Aperture_org.jspecify_jspecify",
     jars: ["org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar"],
-    sdk_version: "36",
+    sdk_version: "37",
     min_sdk_version: "26",
     apex_available: [
         "//apex_available:platform",
