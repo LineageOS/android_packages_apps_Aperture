@@ -85,6 +85,7 @@ import org.lineageos.aperture.models.IslandItem
 import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.PhotoOutputFormat
 import org.lineageos.aperture.models.Rotation
+import org.lineageos.aperture.models.SdCard
 import org.lineageos.aperture.models.ShadingMode
 import org.lineageos.aperture.models.ThermalStatus
 import org.lineageos.aperture.models.TimerMode
@@ -175,6 +176,11 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
      * The initial camera facing.
      */
     var initialCameraFacing = preferencesRepository.lastCameraFacing.value
+
+    /**
+     * Whether the user has already been warned about the SD card not being usable.
+     */
+    private var sdCardFallbackNotified = false
 
     /**
      * Whether the current session is in single capture mode.
@@ -1059,6 +1065,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
         // Create output options object which contains file + metadata
         val timestamp = System.currentTimeMillis()
+        val sdCard = getSdCardForCapture()
         val outputOptions = StorageUtils.getPhotoMediaStoreOutputOptions(
             applicationContext.contentResolver,
             ImageCapture.Metadata().apply {
@@ -1072,6 +1079,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
             mimeType,
             timestamp,
             photoOutputStream,
+            sdCard,
         )
 
         // Set up image capture listener, which is triggered after photo has
@@ -1137,6 +1145,7 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                     },
                     "image/x-adobe-dng",
                     timestamp,
+                    sdCard = sdCard,
                 )
 
                 cameraController.takePicture(
@@ -1153,6 +1162,26 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
                 onImageSavedCallback,
             )
         }
+    }
+
+    /**
+     * Get the SD card to save the next capture to. Returns null if the primary storage should be
+     * used, the user is warned once if that's due to the SD card not being usable.
+     */
+    private fun getSdCardForCapture(): SdCard? {
+        // Single captures are handed over to the calling app
+        if (inSingleCaptureMode.value || !preferencesRepository.saveToSdCard.value) {
+            return null
+        }
+
+        val sdCard = storageRepository.getSdCard()?.takeIf { it.hasEnoughSpace }
+
+        if (sdCard == null && !sdCardFallbackNotified) {
+            emitEvent(Event.SdCardFallback)
+        }
+        sdCardFallbackNotified = sdCard == null
+
+        return sdCard
     }
 
     fun captureVideo() {
@@ -1174,7 +1203,8 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         val outputOptions = StorageUtils.getVideoMediaStoreOutputOptions(
             applicationContext.contentResolver,
             System.currentTimeMillis(),
-            location.value.takeUnless { inSingleCaptureMode.value }
+            location.value.takeUnless { inSingleCaptureMode.value },
+            getSdCardForCapture(),
         )
 
         // Play shutter sound
@@ -1212,7 +1242,9 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
 
                     is VideoRecordEvent.Finalize -> {
                         cameraSoundsUtils.playStopVideoRecording()
-                        if (it.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
+                        if (it.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA
+                            && it.outputResults.outputUri != Uri.EMPTY
+                        ) {
                             Log.d(
                                 LOG_TAG,
                                 "Video capture succeeded: ${it.outputResults.outputUri}",

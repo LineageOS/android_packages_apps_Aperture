@@ -14,6 +14,7 @@ import org.lineageos.aperture.repositories.CameraRepository
 import org.lineageos.aperture.repositories.MediaRepository
 import org.lineageos.aperture.repositories.OverlaysRepository
 import org.lineageos.aperture.repositories.PreferencesRepository
+import org.lineageos.aperture.repositories.StorageRepository
 
 class ApertureApplication : Application() {
     private val coroutineScope = MainScope()
@@ -22,6 +23,7 @@ class ApertureApplication : Application() {
     val mediaRepository by lazy { MediaRepository(this) }
     val overlaysRepository by lazy { OverlaysRepository(this) }
     val preferencesRepository by lazy { PreferencesRepository(this, coroutineScope) }
+    val storageRepository by lazy { StorageRepository(this) }
 
     @SuppressLint("RestrictedApi")
     override fun onCreate() {

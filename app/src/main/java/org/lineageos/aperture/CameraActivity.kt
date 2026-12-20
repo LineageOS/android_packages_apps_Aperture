@@ -671,6 +671,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                     is Event.FlipCameraAnimation ->
                         (flipCameraButton.drawable as AnimatedVectorDrawable).start()
 
+                    is Event.SdCardFallback -> Toast.makeText(
+                        this@CameraActivity,
+                        R.string.sd_card_fallback_toast,
+                        Toast.LENGTH_LONG,
+                    ).show()
+
                     is Event.PhotoCaptureStatus -> when (event) {
                         is Event.PhotoCaptureStatus.CaptureStarted -> {
                             viewFinder.foreground = ColorDrawable(Color.BLACK)
@@ -699,7 +705,19 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         }
 
                         is Event.PhotoCaptureStatus.Error -> {
-                            // Do nothing
+                            // Failures to write to the storage are either reported as file I/O
+                            // or unknown errors, the others aren't of interest for the user
+                            if (event.exception.imageCaptureError in listOf(
+                                    ImageCapture.ERROR_FILE_IO,
+                                    ImageCapture.ERROR_UNKNOWN,
+                                )
+                            ) {
+                                Toast.makeText(
+                                    this@CameraActivity,
+                                    R.string.error_photo_not_saved,
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            }
                         }
                     }
                 }
@@ -1363,12 +1381,34 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         runOnUiThread {
                             startShutterAnimation(ShutterAnimation.VideoEnd)
                         }
-                        if (videoRecordEvent.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA) {
+
+                        val outputUri = videoRecordEvent.outputResults.outputUri
+
+                        when (videoRecordEvent.error) {
+                            VideoRecordEvent.Finalize.ERROR_FILE_SIZE_LIMIT_REACHED ->
+                                R.string.error_video_size_limit_reached
+
+                            else -> R.string.error_video_not_saved.takeIf {
+                                videoRecordEvent.hasError() && outputUri == Uri.EMPTY
+                            }
+                        }?.let { stringId ->
+                            runOnUiThread {
+                                Toast.makeText(
+                                    this@CameraActivity,
+                                    stringId,
+                                    Toast.LENGTH_LONG,
+                                ).show()
+                            }
+                        }
+
+                        if (videoRecordEvent.error != VideoRecordEvent.Finalize.ERROR_NO_VALID_DATA
+                            && outputUri != Uri.EMPTY
+                        ) {
                             if (!viewModel.inSingleCaptureMode.value) {
-                                onCapturedMedia(videoRecordEvent.outputResults.outputUri)
+                                onCapturedMedia(outputUri)
                             } else {
                                 openCapturePreview(
-                                    videoRecordEvent.outputResults.outputUri,
+                                    outputUri,
                                     MediaType.VIDEO,
                                 )
                             }

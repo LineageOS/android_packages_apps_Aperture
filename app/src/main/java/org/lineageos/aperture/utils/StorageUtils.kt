@@ -13,6 +13,7 @@ import android.os.Environment
 import android.provider.MediaStore
 import androidx.camera.core.ImageCapture
 import androidx.camera.video.MediaStoreOutputOptions
+import org.lineageos.aperture.models.SdCard
 import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -23,6 +24,8 @@ object StorageUtils {
 
     /**
      * Returns a new ImageCapture.OutputFileOptions to use to store a photo
+     *
+     * @param sdCard The SD card to store the photo to, null to use the primary storage
      */
     fun getPhotoMediaStoreOutputOptions(
         contentResolver: ContentResolver,
@@ -30,6 +33,7 @@ object StorageUtils {
         mimeType: String,
         timestamp: Long,
         outputStream: OutputStream? = null,
+        sdCard: SdCard? = null,
     ): ImageCapture.OutputFileOptions {
         val contentValues = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, getTimeString(timestamp))
@@ -43,7 +47,10 @@ object StorageUtils {
         val outputFileOptions = outputStream?.let {
             ImageCapture.OutputFileOptions.Builder(it)
         } ?: ImageCapture.OutputFileOptions.Builder(
-            contentResolver, MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+            contentResolver,
+            sdCard?.let {
+                MediaStore.Images.Media.getContentUri(it.volumeName)
+            } ?: MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             contentValues
         )
         return outputFileOptions
@@ -53,11 +60,14 @@ object StorageUtils {
 
     /**
      * Returns a new OutputFileOptions to use to store a MP4 video
+     *
+     * @param sdCard The SD card to store the video to, null to use the primary storage
      */
     fun getVideoMediaStoreOutputOptions(
         contentResolver: ContentResolver,
         timestamp: Long,
         location: Location?,
+        sdCard: SdCard? = null,
     ): MediaStoreOutputOptions {
         val contentValues = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, getTimeString(timestamp))
@@ -68,9 +78,17 @@ object StorageUtils {
         }
 
         return MediaStoreOutputOptions
-            .Builder(contentResolver, MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
+            .Builder(
+                contentResolver,
+                sdCard?.let {
+                    MediaStore.Video.Media.getContentUri(it.volumeName)
+                } ?: MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+            )
             .setContentValues(contentValues)
             .setLocation(location)
+            .apply {
+                sdCard?.let { setFileSizeLimit(it.videoFileSizeLimit) }
+            }
             .build()
     }
 

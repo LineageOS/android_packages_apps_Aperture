@@ -111,6 +111,10 @@
     <string name="save_location_title">Save location data</string>
     <string name="save_location_summary">Include GPS location in metadata</string>
     <string name="save_location_toast">Location permissions not granted by the user.</string>
+    <string name="save_to_sd_card_title">Save to SD card</string>
+    <string name="save_to_sd_card_summary">Store new photos and videos on the SD card. Videos are limited to 4 GB</string>
+    <string name="save_to_sd_card_summary_unavailable">No SD card available</string>
+    <string name="sd_card_fallback_toast">SD card missing or full, saving to internal storage</string>
     <string name="shutter_sound_title">Shutter sound</string>
     <string name="shutter_sound_summary">Play a sound on capture</string>
     <string name="leveler_title">Leveler</string>
@@ -216,6 +220,9 @@
     <string name="error_unknown_recoverable">A recoverable unknown error has been found. Please report this to the developers.</string>
     <string name="error_unknown_critical">A critical unknown error has been found. Please report this to the developers.</string>
     <string name="error_no_cameras_available">No cameras were found on the device, cannot start the app.</string>
+    <string name="error_photo_not_saved">Failed to save the photo</string>
+    <string name="error_video_not_saved">Failed to save the video</string>
+    <string name="error_video_size_limit_reached">Recording stopped, the maximum file size has been reached or the SD card is full</string>
 
     <!-- Gesture actions -->
     <string name="gesture_action_shutter">Shutter</string>

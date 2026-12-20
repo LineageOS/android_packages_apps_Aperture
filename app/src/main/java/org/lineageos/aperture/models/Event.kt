@@ -30,6 +30,11 @@ sealed interface Event {
     data object FlipCameraAnimation : Event
 
     /**
+     * The SD card can't be used, media is being saved to the internal storage instead.
+     */
+    data object SdCardFallback : Event
+
+    /**
      * Photo capture event.
      */
     sealed interface PhotoCaptureStatus : Event {
