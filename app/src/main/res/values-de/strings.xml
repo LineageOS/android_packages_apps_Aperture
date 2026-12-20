@@ -77,6 +77,10 @@
     <string name="save_location_title">Standortdaten speichern</string>
     <string name="save_location_summary">GPS-Standort in Metadaten speichern</string>
     <string name="save_location_toast">Standortberechtigung vom Nutzer nicht erteilt.</string>
+    <string name="save_to_sd_card_title">Auf SD-Karte speichern</string>
+    <string name="save_to_sd_card_summary">Neue Fotos und Videos auf der SD-Karte speichern. Videos sind auf 4 GB begrenzt</string>
+    <string name="save_to_sd_card_summary_unavailable">Keine SD-Karte verfügbar</string>
+    <string name="sd_card_fallback_toast">SD-Karte fehlt oder ist voll, es wird im internen Speicher gespeichert</string>
     <string name="shutter_sound_title">Auslöser-Ton</string>
     <string name="shutter_sound_summary">Bei Bildaufnahme einen Ton abspielen</string>
     <string name="leveler_title">Wasserwaage</string>
@@ -166,6 +170,9 @@
     <string name="error_unknown_recoverable">Ein behebbarer, unbekannter Fehler wurde gefunden. Bitte melde dies den Entwicklern.</string>
     <string name="error_unknown_critical">Ein kritischer unbekannter Fehler wurde gefunden. Bitte melde dies den Entwicklern.</string>
     <string name="error_no_cameras_available">Es wurden keine Kameras in dem Gerät gefunden, die App kann nicht gestartet werden.</string>
+    <string name="error_photo_not_saved">Das Foto konnte nicht gespeichert werden</string>
+    <string name="error_video_not_saved">Das Video konnte nicht gespeichert werden</string>
+    <string name="error_video_size_limit_reached">Aufnahme beendet: Die maximale Dateigröße ist erreicht oder die SD-Karte ist voll</string>
     <string name="gesture_action_shutter">Auslöser</string>
     <string name="gesture_action_focus">Fokus</string>
     <string name="gesture_action_mic_mute">Mikrofon stummschalten</string>

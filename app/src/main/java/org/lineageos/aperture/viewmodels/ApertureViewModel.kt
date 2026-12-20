@@ -19,6 +19,7 @@ abstract class ApertureViewModel(application: Application) : AndroidViewModel(ap
     protected val mediaRepository = apertureApplication.mediaRepository
     protected val overlaysRepository = apertureApplication.overlaysRepository
     protected val preferencesRepository = apertureApplication.preferencesRepository
+    protected val storageRepository = apertureApplication.storageRepository
 
     @Suppress("EmptyMethod")
     final override fun <T : Application> getApplication() = super.getApplication<T>()

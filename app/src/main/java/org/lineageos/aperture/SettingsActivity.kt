@@ -23,7 +23,9 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
@@ -31,6 +33,7 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreference
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.MaterialToolbar
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.lineageos.aperture.ext.setOffset
 import org.lineageos.aperture.models.HardwareKey
@@ -39,6 +42,7 @@ import org.lineageos.aperture.models.PermissionState
 import org.lineageos.aperture.repositories.PreferencesRepository.Companion.preferenceStringToGestureAction
 import org.lineageos.aperture.repositories.PreferencesRepository.Companion.sharedPreferencesKeyPrefix
 import org.lineageos.aperture.repositories.PreferencesRepository.Companion.toPreferenceString
+import org.lineageos.aperture.repositories.StorageRepository
 import org.lineageos.aperture.utils.CameraSoundsUtils
 import org.lineageos.aperture.utils.PermissionsManager
 
@@ -158,7 +162,15 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
             findPreference<ListPreference>("photo_capture_mode")!!
         }
         private val saveLocation by lazy { findPreference<SwitchPreference>("save_location") }
+        private val saveToSdCard by lazy {
+            findPreference<SwitchPreference>("save_to_sd_card")!!
+        }
         private val shutterSound by lazy { findPreference<SwitchPreference>("shutter_sound") }
+
+        private val storageRepository
+            get() = (requireActivity().application as ApertureApplication).storageRepository
+
+        private var isSdCardAvailable = false
 
         private val photoCaptureModePreferenceChangeListener =
             Preference.OnPreferenceChangeListener { preference, newValue ->
@@ -205,11 +217,53 @@ class SettingsActivity : AppCompatActivity(R.layout.activity_settings) {
                         true
                     }
             }
+
+            // Save to SD card, set up before the preferences are shown for the first time, so that
+            // it doesn't appear afterwards. This doesn't access the SD card itself, later changes
+            // are observed in onViewCreated()
+            saveToSdCard.isVisible = false
+            isSdCardAvailable = storageRepository.isSdCardMounted()
+            updateSaveToSdCard(saveToSdCard.isChecked)
+            saveToSdCard.onPreferenceChangeListener =
+                Preference.OnPreferenceChangeListener { _, newValue ->
+                    updateSaveToSdCard(newValue as Boolean)
+                    true
+                }
+
             shutterSound?.isVisible = !CameraSoundsUtils.mustPlaySounds
 
             // Photo capture mode
             photoCaptureMode.onPreferenceChangeListener = photoCaptureModePreferenceChangeListener
             enableZsl.isEnabled = photoCaptureMode.value == "minimize_latency"
+        }
+
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    storageRepository.isSdCardAvailable.collectLatest {
+                        isSdCardAvailable = it
+                        updateSaveToSdCard(saveToSdCard.isChecked)
+                    }
+                }
+            }
+        }
+
+        private fun updateSaveToSdCard(isChecked: Boolean) {
+            // Apps can't know whether the device has an SD card slot at all, so only show it
+            // while an SD card is available. Always allow turning it off, even if the SD card
+            // has been removed. Once shown, keep it until the settings are opened again, so
+            // that it doesn't disappear right after turning it off
+            saveToSdCard.isVisible = saveToSdCard.isVisible ||
+                    (StorageRepository.IS_SUPPORTED && (isSdCardAvailable || isChecked))
+            saveToSdCard.isEnabled = isSdCardAvailable || isChecked
+            saveToSdCard.setSummary(
+                when (isSdCardAvailable) {
+                    true -> R.string.save_to_sd_card_summary
+                    false -> R.string.save_to_sd_card_summary_unavailable
+                }
+            )
         }
     }
 
