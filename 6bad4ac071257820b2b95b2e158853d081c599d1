@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedb53d8_aa47c2e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11409
+      },
+      "writtenOn": "2026-12-21T15:30:35Z",
+      "side": 1,
+      "message": "Tested function and behavior on caprip, hawao and bangkk. Works as expected with/without SD card.",
+      "revId": "6bad4ac071257820b2b95b2e158853d081c599d1",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
