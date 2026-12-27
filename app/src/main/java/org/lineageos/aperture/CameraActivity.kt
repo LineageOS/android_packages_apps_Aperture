@@ -78,6 +78,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.guava.await
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -142,6 +143,7 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import kotlin.math.abs
 import kotlin.reflect.safeCast
+import kotlin.time.Duration.Companion.nanoseconds
 import androidx.camera.core.CameraState as CameraXCameraState
 
 @androidx.annotation.OptIn(ExperimentalCamera2Interop::class, ExperimentalZeroShutterLag::class)
@@ -1329,7 +1331,9 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         }
 
         launch {
-            viewModel.videoRecordingDuration.collectLatest { videoRecordingDuration ->
+            viewModel.videoRecordingDuration.distinctUntilChangedBy {
+                it.nanoseconds.inWholeSeconds
+            }.collectLatest { videoRecordingDuration ->
                 cameraModeSelectorLayout.setVideoRecordingDuration(videoRecordingDuration)
             }
         }
