@@ -11,6 +11,12 @@
         <item name="enableEdgeToEdge">true</item>
     </style>
 
+    <!-- Transparent activity theme. -->
+    <style name="Theme.Aperture.Transparent">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+
     <!-- Main activity theme. -->
     <style name="Theme.Aperture.Camera" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:navigationBarColor">@android:color/transparent</item>

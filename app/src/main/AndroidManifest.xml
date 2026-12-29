@@ -106,6 +106,13 @@
             android:visibleToInstantApps="true"
             android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
 
+        <activity
+            android:name=".QrResultActivity"
+            android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@style/Theme.Aperture.Transparent" />
+
         <!-- Video camera and capture use the Camcorder label and icon. -->
         <activity-alias
             android:name=".VideoCamera"
