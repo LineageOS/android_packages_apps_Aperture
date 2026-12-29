@@ -46,9 +46,13 @@ class QrTextClassifier(private val context: Context) {
         runCatching { context.getSystemService(WifiManager::class.java) }.getOrNull()
     }
 
-    fun classify(result: BarcodeReader.Result): QrResult {
+    fun classify(result: BarcodeReader.Result) = classify(result.toResult())
+
+    fun classify(text: String) = classify(Result(text, null, null, BarcodeFormat.QR_CODE))
+
+    private fun classify(result: Result): QrResult {
         // Try with ZXing parser
-        val parsedResult = ResultParser.parseResult(result.toResult())
+        val parsedResult = ResultParser.parseResult(result)
 
         when (parsedResult) {
             is AddressBookParsedResult -> parsedResult.toQrResult(context)
