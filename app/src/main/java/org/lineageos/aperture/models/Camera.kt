@@ -117,6 +117,34 @@ class Camera private constructor(
             )
         }
 
+    /**
+     * The [ShutterSpeed]s this camera can keep, through exposure time priority.
+     */
+    val supportedShutterSpeeds = buildSet {
+        add(ShutterSpeed.AUTO)
+
+        if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA &&
+            camera2CameraInfo.getCameraCharacteristic(
+                CameraCharacteristics.CONTROL_AE_AVAILABLE_PRIORITY_MODES
+            )?.contains(
+                CameraMetadata.CONTROL_AE_PRIORITY_MODE_SENSOR_EXPOSURE_TIME_PRIORITY
+            ) == true
+        ) {
+            val exposureTimeRange = camera2CameraInfo.getCameraCharacteristic(
+                CameraCharacteristics.SENSOR_INFO_EXPOSURE_TIME_RANGE
+            )
+
+            ShutterSpeed.entries.forEach { shutterSpeed ->
+                shutterSpeed.exposureTimeNs?.let {
+                    if (exposureTimeRange?.contains(it) != false) {
+                        add(shutterSpeed)
+                    }
+                }
+            }
+        }
+    }
+
     val supportedVideoStabilizationModes = buildList {
         add(VideoStabilizationMode.OFF)
 

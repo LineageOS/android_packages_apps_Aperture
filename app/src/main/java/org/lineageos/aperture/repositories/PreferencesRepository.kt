@@ -35,6 +35,7 @@ import org.lineageos.aperture.models.Preference
 import org.lineageos.aperture.models.Preference.Companion.enumPreference
 import org.lineageos.aperture.models.Preference.Companion.primitivePreference
 import org.lineageos.aperture.models.ShadingMode
+import org.lineageos.aperture.models.ShutterSpeed
 import org.lineageos.aperture.models.TimerMode
 import org.lineageos.aperture.models.VideoDynamicRange
 import org.lineageos.aperture.models.VideoMirrorMode
@@ -252,6 +253,20 @@ class PreferencesRepository(
         key = "timer_mode",
         defaultValue = TimerMode.OFF,
         enumMapper = { it.seconds },
+    ).asPreferenceHolder()
+
+    /**
+     * Desired [ShutterSpeed] for photos.
+     */
+    val shutterSpeed = enumPreference<ShutterSpeed, String>(
+        key = "shutter_speed",
+        defaultValue = ShutterSpeed.AUTO,
+        enumToPreferenceValue = mapOf(
+            ShutterSpeed.AUTO to "auto",
+            ShutterSpeed.S_1_30 to "1_30",
+            ShutterSpeed.S_1_15 to "1_15",
+            ShutterSpeed.S_1_10 to "1_10",
+        ),
     ).asPreferenceHolder()
 
     /**

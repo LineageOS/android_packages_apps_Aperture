@@ -17,6 +17,7 @@ import org.lineageos.aperture.models.FrameRate
 import org.lineageos.aperture.models.HotPixelMode
 import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.ShadingMode
+import org.lineageos.aperture.models.ShutterSpeed
 import org.lineageos.aperture.models.VideoStabilizationMode
 
 @androidx.camera.camera2.interop.ExperimentalCamera2Interop
@@ -34,6 +35,30 @@ fun CaptureRequestOptions.Builder.setFrameRate(
     CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE,
     frameRate?.range?.toRange(),
 )
+
+/**
+ * Set the exposure time priority for a [ShutterSpeed].
+ * [ShutterSpeed.AUTO] turns the priority off, null clears the options.
+ */
+@androidx.camera.camera2.interop.ExperimentalCamera2Interop
+fun CaptureRequestOptions.Builder.setShutterSpeed(
+    shutterSpeed: ShutterSpeed?
+) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+    setOrClearCaptureRequestOption(
+        CaptureRequest.CONTROL_AE_PRIORITY_MODE,
+        shutterSpeed?.let {
+            when (it.exposureTimeNs) {
+                null -> CameraMetadata.CONTROL_AE_PRIORITY_MODE_OFF
+                else -> CameraMetadata.CONTROL_AE_PRIORITY_MODE_SENSOR_EXPOSURE_TIME_PRIORITY
+            }
+        },
+    ).setOrClearCaptureRequestOption(
+        CaptureRequest.SENSOR_EXPOSURE_TIME,
+        shutterSpeed?.exposureTimeNs,
+    )
+} else {
+    this
+}
 
 @androidx.camera.camera2.interop.ExperimentalCamera2Interop
 fun CaptureRequestOptions.Builder.setVideoStabilizationMode(

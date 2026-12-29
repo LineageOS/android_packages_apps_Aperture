@@ -94,6 +94,7 @@ import org.lineageos.aperture.ext.setHotPixelMode
 import org.lineageos.aperture.ext.setNoiseReductionMode
 import org.lineageos.aperture.ext.setPadding
 import org.lineageos.aperture.ext.setShadingMode
+import org.lineageos.aperture.ext.setShutterSpeed
 import org.lineageos.aperture.ext.setVideoStabilizationMode
 import org.lineageos.aperture.ext.slide
 import org.lineageos.aperture.ext.slideDown
@@ -115,6 +116,7 @@ import org.lineageos.aperture.models.Permission
 import org.lineageos.aperture.models.PermissionState
 import org.lineageos.aperture.models.PhotoOutputFormat
 import org.lineageos.aperture.models.Rotation
+import org.lineageos.aperture.models.ShutterSpeed
 import org.lineageos.aperture.models.ThermalStatus
 import org.lineageos.aperture.models.TimerMode
 import org.lineageos.aperture.models.VideoDynamicRange
@@ -176,6 +178,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
     private val secondaryTopBarLayout by lazy { findViewById<HorizontalScrollView>(R.id.secondaryTopBarLayout) }
     private val settingsButton by lazy { findViewById<Button>(R.id.settingsButton) }
     private val shutterButton by lazy { findViewById<ImageButton>(R.id.shutterButton) }
+    private val shutterSpeedButton by lazy { findViewById<Button>(R.id.shutterSpeedButton) }
     private val timerButton by lazy { findViewById<Button>(R.id.timerButton) }
     private val videoFrameRateButton by lazy { findViewById<Button>(R.id.videoFrameRateButton) }
     private val videoQualityButton by lazy { findViewById<Button>(R.id.videoQualityButton) }
@@ -435,6 +438,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
         videoFrameRateButton.setOnClickListener { viewModel.cycleVideoFrameRate() }
         videoDynamicRangeButton.setOnClickListener { viewModel.cycleVideoDynamicRange() }
         effectButton.setOnClickListener { viewModel.cycleExtensionMode() }
+        shutterSpeedButton.setOnClickListener { viewModel.cycleShutterSpeed() }
         gridButton.setOnClickListener { viewModel.cycleGridMode() }
         timerButton.setOnClickListener { viewModel.toggleTimerMode() }
         micButton.setOnClickListener { viewModel.toggleVideoMicrophoneEnabled() }
@@ -875,6 +879,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 timerButton.isEnabled = cameraState == CameraState.IDLE
                 aspectRatioButton.isEnabled = cameraState == CameraState.IDLE
                 effectButton.isEnabled = cameraState == CameraState.IDLE
+                shutterSpeedButton.isEnabled = cameraState == CameraState.IDLE
                 settingsButton.isEnabled = cameraState == CameraState.IDLE
 
                 lensSelectorLayout.setCameraState(cameraState)
@@ -1038,6 +1043,33 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                         TimerMode.ON_10S -> R.string.timer_10
                     }
                 )
+            }
+        }
+
+        launch {
+            viewModel.shutterSpeed.collectLatest { shutterSpeed ->
+                // Update secondary bar buttons
+                shutterSpeedButton.setText(
+                    when (shutterSpeed) {
+                        ShutterSpeed.AUTO -> R.string.shutter_speed_auto
+                        ShutterSpeed.S_1_30 -> R.string.shutter_speed_1_30
+                        ShutterSpeed.S_1_15 -> R.string.shutter_speed_1_15
+                        ShutterSpeed.S_1_10 -> R.string.shutter_speed_1_10
+                    }
+                )
+
+                // Apply it on the fly
+                viewModel.cameraController.camera2CameraControl?.addCaptureRequestOptions(
+                    CaptureRequestOptions.Builder()
+                        .setShutterSpeed(shutterSpeed)
+                        .build()
+                )
+            }
+        }
+
+        launch {
+            viewModel.isShutterSpeedButtonVisible.collectLatest { isShutterSpeedButtonVisible ->
+                shutterSpeedButton.isVisible = isShutterSpeedButtonVisible
             }
         }
 
@@ -1667,6 +1699,12 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
                 .setColorCorrectionAberrationMode(camera2Options.colorCorrectionAberrationMode)
                 .setDistortionCorrectionMode(camera2Options.distortionCorrectionMode)
                 .setHotPixelMode(camera2Options.hotPixelMode)
+                .setShutterSpeed(
+                    when (cameraConfiguration) {
+                        is CameraConfiguration.Photo -> viewModel.shutterSpeed.value
+                        else -> null
+                    }
+                )
                 .build()
             )
         }

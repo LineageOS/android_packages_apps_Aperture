@@ -86,6 +86,7 @@ import org.lineageos.aperture.models.NoiseReductionMode
 import org.lineageos.aperture.models.PhotoOutputFormat
 import org.lineageos.aperture.models.Rotation
 import org.lineageos.aperture.models.ShadingMode
+import org.lineageos.aperture.models.ShutterSpeed
 import org.lineageos.aperture.models.ThermalStatus
 import org.lineageos.aperture.models.TimerMode
 import org.lineageos.aperture.qr.QrImageAnalyzer
@@ -672,6 +673,38 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
         cameraMode == CameraMode.PHOTO &&
                 photoCaptureMode != ImageCapture.CAPTURE_MODE_ZERO_SHUTTER_LAG &&
                 cameraConfiguration.camera.supportedExtensionModes.size > 1
+    }
+
+    /**
+     * Shutter speed for photos, [ShutterSpeed.AUTO] when the camera can't keep it.
+     */
+    val shutterSpeed = combine(
+        cameraConfiguration,
+        preferencesRepository.shutterSpeed,
+    ) { cameraConfiguration, shutterSpeed ->
+        shutterSpeed.takeIf {
+            cameraConfiguration is CameraConfiguration.Photo &&
+                    cameraConfiguration.extensionMode == ExtensionMode.NONE &&
+                    cameraConfiguration.camera.supportedShutterSpeeds.contains(it)
+        } ?: ShutterSpeed.AUTO
+    }
+        .flowOn(Dispatchers.IO)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(),
+            initialValue = ShutterSpeed.AUTO,
+        )
+
+    /**
+     * Whether the user should be able to select a shutter speed.
+     */
+    val isShutterSpeedButtonVisible = combine(
+        cameraConfiguration,
+        cameraMode,
+    ) { cameraConfiguration, cameraMode ->
+        cameraMode == CameraMode.PHOTO &&
+                cameraConfiguration.extensionMode == ExtensionMode.NONE &&
+                cameraConfiguration.camera.supportedShutterSpeeds.size > 1
     }
 
     // Video
@@ -1371,6 +1404,20 @@ class CameraViewModel(application: Application) : ApertureViewModel(application)
     fun cycleGridMode() {
         gridMode.value.next()?.let {
             preferencesRepository.lastGridMode.value = it
+        }
+    }
+
+    /**
+     * Cycle the shutter speed among the ones the camera supports.
+     */
+    fun cycleShutterSpeed() {
+        val cameraConfiguration = _cameraConfiguration.value as? CameraConfiguration.Photo
+            ?: return
+
+        cameraConfiguration.camera.supportedShutterSpeeds.sorted().next(
+            shutterSpeed.value
+        )?.let {
+            preferencesRepository.shutterSpeed.value = it
         }
     }
 

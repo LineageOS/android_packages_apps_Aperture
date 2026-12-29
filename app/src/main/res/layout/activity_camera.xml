@@ -154,6 +154,13 @@
                 android:drawableTop="@drawable/ic_blur_off"
                 android:text="@string/effect_none" />
 
+            <Button
+                android:id="@+id/shutterSpeedButton"
+                style="@style/Theme.Aperture.Camera.SecondaryTopBarButton"
+                android:drawableTop="@drawable/ic_shutter_speed"
+                android:text="@string/shutter_speed_auto"
+                android:visibility="gone" />
+
             <!-- Video mode specific settings -->
             <Button
                 android:id="@+id/videoQualityButton"
