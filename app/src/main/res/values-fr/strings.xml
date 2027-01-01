@@ -104,7 +104,7 @@
     <string name="video_stabilization_title">Activer la stabilisation vidéo</string>
     <string name="video_stabilization_summary">Si disponible, activer la stabilisation vidéo pour réduire les vibrations de la caméra pendant l\'enregistrement</string>
     <string name="video_mirror_mode_title">Activer le mode miroir en vidéo</string>
-    <string name="processing_title">Traitement en cours</string>
+    <string name="processing_title">Traitement</string>
     <string name="processing_info">En mode photo, lorsque le mode ZSL est utilisé, seules les valeurs par défaut et désactivé seront prises en compte. Pour le mode vidéo, seules les valeurs par défaut, désactivé et rapide seront prises en compte.</string>
     <string name="edge_mode_title">Affinage</string>
     <string name="edge_mode_summary">L\'amélioration des bords améliore la netteté et les détails de l\'image capturée.</string>

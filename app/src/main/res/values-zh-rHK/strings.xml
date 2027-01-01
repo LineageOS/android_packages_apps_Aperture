@@ -73,6 +73,7 @@
     <string name="gestures_title">手勢</string>
     <string name="volume_buttons_title">音量鍵</string>
     <string name="photo_capture_mode_title">拍攝模式</string>
+    <string name="photo_capture_mode_minimize_latency">最低延遲</string>
     <string name="processing_title">正在處理</string>
     <string name="edge_mode_default">預設</string>
     <string name="edge_mode_off">關閉</string>
