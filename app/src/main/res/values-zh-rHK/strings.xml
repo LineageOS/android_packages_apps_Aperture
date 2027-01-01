@@ -73,6 +73,7 @@
     <string name="gestures_title">手勢</string>
     <string name="volume_buttons_title">音量鍵</string>
     <string name="photo_capture_mode_title">拍攝模式</string>
+    <string name="photo_capture_mode_minimize_latency">最低延遲</string>
     <string name="use_photo_jpeg_ultra_hdr_title">將影像另存為 JPEG Ultra HDR</string>
     <string name="use_photo_jpeg_ultra_hdr_summary">將影像另存為 JPEG Ultra HDR（如可用）以改善 HDR 影像</string>
     <string name="enable_raw_image_capture_summary">啟用 RAW 影像擷取。啟用 RAW 影像擷取後，相片無法儲存為 JPEG Ultra HDR 格式</string>
